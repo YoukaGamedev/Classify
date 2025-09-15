@@ -35,7 +35,7 @@ public class ColorItem : Item
 
     public void Freeze()
     {
-        rigidbody2D.velocity = Vector2.zero;
+        rigidbody2D.linearVelocity = Vector2.zero;
         rigidbody2D.angularVelocity = 0;
         rigidbody2D.gravityScale = 0;
     }

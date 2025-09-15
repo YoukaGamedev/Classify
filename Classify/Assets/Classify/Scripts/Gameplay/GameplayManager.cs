@@ -1,7 +1,6 @@
 ﻿using deVoid.Utils;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Advertisements;
 
 public enum GameplayState
 {
@@ -14,7 +13,6 @@ public enum GameplayState
 
 /// <summary>
 /// The core gameplay manager
-/// You extend this class to create different kind of classify games, check ColorGameplayManager.cs for more details
 /// </summary>
 public class GameplayManager : MonoBehaviour
 {
@@ -26,7 +24,6 @@ public class GameplayManager : MonoBehaviour
     public GameStateField State;
     public IntField lives;
 
-
     [Header("Items generation paramaters")]
     public float initialGenerationRate = 1;
     public float maximumGenerationRate = 1.5f;
@@ -35,7 +32,6 @@ public class GameplayManager : MonoBehaviour
 
     [Header("Difficulty levels")]
     public int[] levelsThresholds;
-    
 
     protected Dictionary<int, int> itemsGates = new Dictionary<int, int>();
     protected List<int> itemsIds = new List<int>();
@@ -46,8 +42,8 @@ public class GameplayManager : MonoBehaviour
 
     Item lastGeneratedItem;
     bool allItemsPassedGate = true;
+    bool extraLifeUsed = false;
 
-    
     protected virtual float TimeBetweenItems
     {
         get
@@ -64,6 +60,7 @@ public class GameplayManager : MonoBehaviour
             return (currentLevel < levelsThresholds.Length && generatedItems >= levelsThresholds[currentLevel]);
         }
     }
+
     protected virtual void Awake()
     {
         Application.targetFrameRate = 60;
@@ -71,16 +68,16 @@ public class GameplayManager : MonoBehaviour
             gates[i].GateType = i;
         gatesSwitch.Gates = gates;
         State.Value = GameplayState.Transitioning;
-        AdsManager.Instance.Init();
     }
+
     public void TakeScreenShot()
     {
         ScreenCapture.CaptureScreenshot(System.DateTime.Now.ToString("ddMMyyHHmmss") + ".png");
     }
+
     public virtual void RestartGameplay()
     {
         Time.timeScale = 1;
-        if (ShouldShowAd) AdsManager.Instance.ShowVideoAd();
         for (int i = 0; i < gates.Length; i++)
             gates[i].ResetGate();
         gatesSwitch.ResetSwitch();
@@ -89,7 +86,6 @@ public class GameplayManager : MonoBehaviour
         allItemsPassedGate = true;
         StartGame();
     }
-
 
     public virtual void StartGame()
     {
@@ -139,6 +135,7 @@ public class GameplayManager : MonoBehaviour
     {
         if (State.Value != GameplayState.Running)
             return;
+
         delay -= Time.deltaTime;
         if (delay <= 0)
         {
@@ -176,10 +173,11 @@ public class GameplayManager : MonoBehaviour
         if (item == lastGeneratedItem) allItemsPassedGate = true;
         int gateIndex = System.Array.IndexOf(gates, gate);
         if (gateIndex < 0) return;
+
         if (itemsGates[item.ItemId] == gateIndex)
         {
             score.Value++;
-            if(score.Value>LocalDataStorage.HighScore)
+            if (score.Value > LocalDataStorage.HighScore)
             {
                 LocalDataStorage.HighScore = (int)score.Value;
             }
@@ -188,7 +186,6 @@ public class GameplayManager : MonoBehaviour
         {
             lives.Value--;
             OnItemEnteredWrongGate(item);
-           
         }
     }
 
@@ -197,56 +194,10 @@ public class GameplayManager : MonoBehaviour
         if (lives.Value <= 0)
             GameOver();
     }
-    bool extraLifeUsed = false;
+
     protected virtual void GameOver()
     {
-        if(!extraLifeUsed && AdsManager.Instance.IsRewardedVideoAdReady)
-        {
-            Time.timeScale = 0;
-            stateBeforePausing = State.Value;
-            ShowExtraLifePanel();
-        }
-        else
-        {
-            EndGame();
-        }
-       
-    }
-
-    private void ShowExtraLifePanel()
-    {
-        uiManager.ShowScreen(Screens.ExtraLifeRewardedAd, false, true);
-    }
-
-    public void ShowRewardedAdd()
-    {
-        if(AdsManager.Instance.ShowRewardedVideoAd())
-        {
-            AdsManager.Instance.RewardedAdEnded += GetExtraLife;
-        }
-        else
-        {
-            EndGame();
-        }
-
-    }
-
-    private void GetExtraLife(ShowResult result)
-    {
-        AdsManager.Instance.RewardedAdEnded -= GetExtraLife;
-        if(result== ShowResult.Finished)
-        {
-            generator.DeactivateAll();
-            allItemsPassedGate = true;
-            extraLifeUsed = true;
-            delay = 0;
-            lives.Value++;
-            Resume();
-        }
-        else
-        {
-            EndGame();
-        }
+        EndGame();
     }
 
     public virtual void EndGame()
@@ -259,6 +210,7 @@ public class GameplayManager : MonoBehaviour
     }
 
     public bool GameRunning { get { return State.Value == GameplayState.Running || State.Value == GameplayState.WaitingAction; } }
+
     public virtual void Pause()
     {
         if (!GameRunning) return;
@@ -266,33 +218,19 @@ public class GameplayManager : MonoBehaviour
         State.Value = GameplayState.Paused;
         Time.timeScale = 0;
     }
+
     public virtual void Resume()
     {
         State.Value = stateBeforePausing;
         Time.timeScale = 1;
     }
+
     public void RestartTheGame()
     {
         Time.timeScale = 1;
         UnityEngine.SceneManagement.SceneManager.LoadScene(0);
     }
-
-    float lastAdShowTime = 0;
-    public bool ShouldShowAd
-    {
-        get
-        {
-            float elapsedTimeSinceLastAd = Time.realtimeSinceStartup - lastAdShowTime;
-            if (elapsedTimeSinceLastAd > 60)
-            {
-                bool showAd = Random.Range(0, 2) != 0;
-                if (showAd) lastAdShowTime = Time.realtimeSinceStartup;
-                return showAd;
-            }
-            return false;
-        }
-    }
 }
 
-//first parameter is item type (aka color), second paramter is the gate
+//first parameter is item type (aka color), second parameter is the gate
 public class NewItemSignal : ASignal<int, IGate> { }

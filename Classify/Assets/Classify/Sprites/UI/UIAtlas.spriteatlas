@@ -21,7 +21,7 @@ SpriteAtlas:
       crunchedCompression: 0
       sRGB: 1
     platformSettings:
-    - serializedVersion: 3
+    - serializedVersion: 4
       m_BuildTarget: DefaultTexturePlatform
       m_MaxTextureSize: 2048
       m_ResizeAlgorithm: 0
@@ -31,6 +31,7 @@ SpriteAtlas:
       m_CrunchedCompression: 0
       m_AllowsAlphaSplitting: 0
       m_Overridden: 0
+      m_IgnorePlatformSupport: 0
       m_AndroidETC2FallbackOverride: 0
       m_ForceMaximumCompressionQuality_BC6H_BC7: 0
     packingSettings:
@@ -40,6 +41,8 @@ SpriteAtlas:
       allowAlphaSplitting: 0
       enableRotation: 1
       enableTightPacking: 0
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
     variantMultiplier: 1
     packables:
     - {fileID: 2800000, guid: d7bf2c9b7f95e764db5bd1eab2156263, type: 3}
@@ -53,8 +56,22 @@ SpriteAtlas:
     - {fileID: 2800000, guid: c482b047c7f41564dbdedbbd29a8a83f, type: 3}
     - {fileID: 2800000, guid: fd5bcbe04a62d5745a85047d51a19ec0, type: 3}
     - {fileID: 2800000, guid: 0899d27fdcbc35f458e444134d5c4bed, type: 3}
-    totalSpriteSurfaceArea: 1071203
     bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys:
+    - fd5bcbe04a62d5745a85047d51a19ec0: 21300000
+    - 6bd44a23706d7714d8f72fcb211a00df: 21300000
+    - 46e6de465af4fbb49b08d23cb6cf3360: 21300000
+    - c482b047c7f41564dbdedbbd29a8a83f: 21300000
+    - d052e257b1a00cd419b213b60ba2e385: 21300000
+    - 2b50ad876f2a7bf4fb36d763e46db09e: 21300000
+    - d7bf2c9b7f95e764db5bd1eab2156263: 21300000
+    - 6c02e93c60221d04e9d45d3749f245f6: 21300000
+    - 08565e4e3be4e0246ad7a1eec04813b7: 21300000
+    - f67eaafe86b160645807dcc1e6491219: 8721613127913696259
+    - f67eaafe86b160645807dcc1e6491219: -4984975883372545945
+    - 0899d27fdcbc35f458e444134d5c4bed: 21300000
   m_MasterAtlas: {fileID: 0}
   m_PackedSprites:
   - {fileID: 21300000, guid: fd5bcbe04a62d5745a85047d51a19ec0, type: 3}
@@ -82,5 +99,6 @@ SpriteAtlas:
   - sify
   - clas
   - life broken
+  m_RenderDataMap: {}
   m_Tag: UIAtlas
   m_IsVariant: 0

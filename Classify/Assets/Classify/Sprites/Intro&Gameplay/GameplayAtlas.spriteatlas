@@ -21,7 +21,7 @@ SpriteAtlas:
       crunchedCompression: 0
       sRGB: 1
     platformSettings:
-    - serializedVersion: 3
+    - serializedVersion: 4
       m_BuildTarget: DefaultTexturePlatform
       m_MaxTextureSize: 2048
       m_ResizeAlgorithm: 0
@@ -31,6 +31,7 @@ SpriteAtlas:
       m_CrunchedCompression: 0
       m_AllowsAlphaSplitting: 0
       m_Overridden: 0
+      m_IgnorePlatformSupport: 0
       m_AndroidETC2FallbackOverride: 0
       m_ForceMaximumCompressionQuality_BC6H_BC7: 0
     packingSettings:
@@ -40,6 +41,8 @@ SpriteAtlas:
       allowAlphaSplitting: 0
       enableRotation: 1
       enableTightPacking: 0
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
     variantMultiplier: 1
     packables:
     - {fileID: 2800000, guid: bc25771b01e8d644082d6f0fb6d53db9, type: 3}
@@ -56,8 +59,24 @@ SpriteAtlas:
     - {fileID: 2800000, guid: 0ba96db722b43504fa611d18728b373f, type: 3}
     - {fileID: 2800000, guid: 816e4ab453ce2d44a83e6a97cf741ff7, type: 3}
     - {fileID: 2800000, guid: c975cf7f26350074da879fa12dc97f10, type: 3}
-    totalSpriteSurfaceArea: 1310347
     bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys:
+    - 8abfe03006f6f4042ad155f51af29e0a: 21300000
+    - 65531ae1d6254e5459d3bfe91f076d52: 21300000
+    - ea6ae41349baa054ebcc8266e56c85a5: 21300000
+    - 8faa022300c0d664d998a2277c59d4b4: 21300000
+    - 816e4ab453ce2d44a83e6a97cf741ff7: 21300000
+    - f9b4fca7b6fc7124a9fd0f7ee296ccc7: 21300000
+    - 0ba96db722b43504fa611d18728b373f: 21300000
+    - 263cda1833eb93c4a8634123321fa8cc: 21300000
+    - 1b4f990a3af7d304d9cc1ef4202d90d4: 21300000
+    - bc25771b01e8d644082d6f0fb6d53db9: 21300000
+    - 825f997b49e45dd4cb6feac499453c90: 21300000
+    - f59e509c5974c864193aaf45b4a7ae5d: 21300000
+    - d717499d3a48a544eb47460221b278ef: 21300000
+    - c975cf7f26350074da879fa12dc97f10: 21300000
   m_MasterAtlas: {fileID: 0}
   m_PackedSprites:
   - {fileID: 21300000, guid: 8abfe03006f6f4042ad155f51af29e0a, type: 3}
@@ -89,5 +108,6 @@ SpriteAtlas:
   - Wall
   - classifierHalf
   - background ball
+  m_RenderDataMap: {}
   m_Tag: GameplayAtlas
   m_IsVariant: 0
