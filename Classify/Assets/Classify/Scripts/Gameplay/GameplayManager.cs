@@ -207,6 +207,7 @@ public class GameplayManager : MonoBehaviour
         State.Value = GameplayState.Finished;
         Time.timeScale = 0;
         uiManager.ShowScreen(Screens.GameOver);
+        ScoreManagerGINVO.Instance.SubmitPlayerScore((int)score.Value);
     }
 
     public bool GameRunning { get { return State.Value == GameplayState.Running || State.Value == GameplayState.WaitingAction; } }
